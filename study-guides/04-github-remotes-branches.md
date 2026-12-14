@@ -60,3 +60,21 @@ See all branches: `git branch -a` (`*` marks the one you're on).
    Run `git branch` to see names, and `git branch -m master main` to rename.
 3. **Nothing shows up on GitHub**: you committed but never pushed. `git status` will say "ahead of 'origin/main'".
 4. **Untracked files aren't pushed.** Only *committed* work goes to GitHub.
+5. **GitHub Desktop says "Can't find <repo>"**: the folder it remembered was moved or deleted.
+   (Mine pointed at a stray `cax250/` copy *inside* my project.) **Fix:** click **Locate...** and
+   pick the real project folder, the one that contains the `.git` folder (`C:\Users\nikth\git-repository`).
+   Or click **Remove** (this deletes no files), then **File → Add local repository...**.
+   **Don't** click *Clone Again* inside your project. That makes a repo inside a repo.
+
+## GitHub Desktop (the point-and-click version)
+GitHub Desktop runs the same Git commands for you:
+
+| Button / menu | Same as |
+|---------------|---------|
+| Checking a file + **Commit to main** | `git add` + `git commit` |
+| **Push origin** | `git push` |
+| **Fetch / Pull origin** | `git fetch` / `git pull` |
+| **Current branch → New branch** | `git checkout -b <name>` |
+| **History** tab | `git log` |
+
+Both work on the same repository, so you can mix them freely. Learn the commands first; the app is a shortcut.
