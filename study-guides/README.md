@@ -17,6 +17,7 @@ Each guide covers one completed step. Every guide has:
 | 03 | [Staging, Committing & History](03-stage-commit-log.md) | Lesson 2: Basic Git Commands |
 | 04 | [GitHub, Push, Pull & Branches](04-github-remotes-branches.md) | Lesson 3: GitHub & Remote Repositories |
 | 05 | [Pull Requests, Code Review & Merge Conflicts](05-pull-requests.md) | Lesson 5: Collaborating & Pull Requests |
+| 06 | [Lab 1: Branching, Merging & Conflicts](06-lab1-branching-merging.md) | Class 4 Lab 1 (`website-project` repo) |
 
 ## The everyday loop (memorize this)
 
