@@ -16,6 +16,7 @@ Each guide covers one completed step. Every guide has:
 | 02 | [Git Setup & First Repository](02-git-setup-and-init.md) | Lesson 1: Activities 2 & 3 |
 | 03 | [Staging, Committing & History](03-stage-commit-log.md) | Lesson 2: Basic Git Commands |
 | 04 | [GitHub, Push, Pull & Branches](04-github-remotes-branches.md) | Lesson 3: GitHub & Remote Repositories |
+| 05 | [Pull Requests, Code Review & Merge Conflicts](05-pull-requests.md) | Lesson 5: Collaborating & Pull Requests |
 
 ## The everyday loop (memorize this)
 
