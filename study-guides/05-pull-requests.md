@@ -79,6 +79,71 @@ git commit                # finishes the merge
 git push
 ```
 
+## What I actually did (my Lesson 5 walkthrough)
+This is how my two PRs went, start to finish.
+
+**1. Two branches changed the same spot.** Both `feature/navigation-bar` and `feature/footer`
+started from the same `main` and added new lines right under `<h1>Hello, world!</h1>`.
+That guaranteed a conflict. I previewed it before merging with:
+```
+git merge-tree --write-tree feature/navigation-bar feature/footer
+```
+
+**2. Opened PR #1 and PR #2 on GitHub** and gave each a clear title, a description, and line comments
+(line 7: suggest an `aria-label`; line 11: the `#` links are placeholders).
+I mixed up the descriptions at first (nav text on the footer PR and vice versa).
+**Lesson: the description should match the title.**
+
+**3. Merged PR #1.** No conflict, because `main` hadn't changed those lines yet.
+```
+git checkout main
+git merge --no-ff feature/navigation-bar   # --no-ff keeps a "merge commit", like GitHub's button
+git push
+```
+GitHub saw PR #1's commits arrive on `main` and marked it **Merged** automatically.
+
+**4. PR #2 now conflicted.** `main` had the nav and the footer branch didn't know about it. To fix it,
+I brought `main` *into* the footer branch (this is what GitHub's **Resolve conflicts** button does):
+```
+git checkout feature/footer
+git merge main                 # CONFLICT (content): Merge conflict in index.html
+```
+The file looked like this:
+```
+<<<<<<< HEAD            ← the footer branch's version (where I am)
+    <footer>...</footer>
+=======
+    <nav>...</nav>
+>>>>>>> main            ← the incoming version
+```
+I kept **both** (nav, then footer), deleted the three marker lines, checked none were left, then:
+```
+git add index.html
+git commit -m "Merge main into feature/footer; resolve conflict by keeping nav and footer"
+git push
+```
+
+**5. Merged PR #2.** Clean this time, because the conflict was already settled on the branch.
+```
+git checkout main
+git merge --no-ff feature/footer
+git push
+```
+
+**6. Fixed the swapped descriptions** on GitHub (**…**, then **Edit**, then **Update comment**). Descriptions can be edited even after merging.
+
+**Result:** both PRs **Merged**, and `main` has the heading, nav and footer. See it as a picture with:
+```
+git log --oneline --graph -8
+```
+
+### Two ways to do the same thing
+| On github.com | On my computer |
+|---------------|----------------|
+| **Merge pull request** button | `git checkout main` then `git merge --no-ff <branch>` then `git push` |
+| **Resolve conflicts** button | `git checkout <branch>` then `git merge main`, fix the file, `git add`, `git commit`, `git push` |
+| PR shows "Merged" | Happens automatically once the branch's commits are on `main` |
+
 ## Check yourself
 - The **Pull requests** tab shows the PR as **Merged** (purple).
 - `main` on GitHub has both the nav and the footer.
@@ -92,3 +157,8 @@ git push
   so the diff shows line 1 as changed even though it looks identical. Edit files in VS Code instead
   (it saves without one by default).
 - After merging on GitHub, your computer doesn't know yet. Run `git pull` on `main`.
+- **Description vs. comment:** the description is the *first* box under the PR title. The box at the
+  bottom of the page adds a new *comment*. Edit the description with **…**, then **Edit**.
+- **The blue + for line comments** appears only when you hover over a *line of code* inside the
+  **Files changed** tab, not over the tab itself. You can also click the line number.
+- **You can't approve your own PR.** "Approve" is grayed out on your own work, so you need a teammate.
