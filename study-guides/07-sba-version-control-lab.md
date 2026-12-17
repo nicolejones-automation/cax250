@@ -50,4 +50,58 @@ git push -u origin main
 - The lab's Part 4 PR direction ("from main to review/main") is unusual. Normally a PR goes **from a feature branch into main**.
   `review/main` must exist on GitHub before the PR can target it.
 
-*(Parts 2–4 and the deliverables are added as I complete them.)*
+## Parts 2–3: Branches and a merge conflict (done ✅)
+
+### The plan
+```
+                ┌─ feature/header: add header+footer ── change footer text ─┐
+main (Initial) ─┤                                                           ├─ merge = CONFLICT
+                └─ feature/footer: add footer ──── (merged first) ──────────┘
+```
+
+### Commands, in order
+```
+git checkout main
+git checkout -b feature/header
+# create index.html with <header> AND <footer>; Ctrl+S!
+git add index.html
+git commit -m "Added header section to index.html"
+
+git checkout feature/footer            # (or: git checkout main; git checkout -b feature/footer)
+# index.html disappears here (this branch never had it). Create it with just a <footer>.
+git add index.html
+git commit -m "Added footer section to index.html"
+
+git checkout feature/header            # back to header; its index.html reappears
+# change ONLY the footer line
+git diff                               # one red -, one green +
+git commit -am "Updated footer text with contact info"
+
+git checkout main
+git merge feature/footer               # Fast-forward
+git merge feature/header               # CONFLICT (add/add): both added index.html
+# fix the file, then:
+git add index.html                     # marks the conflict as resolved
+git status                             # "All conflicts fixed but you are still merging"
+git commit -m "Resolved merge conflict: kept header and combined both footer versions"
+```
+
+### What the conflict was and how I resolved it
+- Git reported **"both added: index.html"**, because each branch *created* the file separately with different contents.
+- The two versions differed in the footer: "Nicole Jones. All rights reserved." vs "My Website | Contact: info@mywebsite.com".
+- **Resolution:** keep the `<header>` from `feature/header` and **one** footer that combines both texts,
+  so neither teammate's change was lost.
+
+### Problems I hit (useful for the reflection)
+1. **"index.html already exists"**: VS Code had a *different* project folder open. Fix: **File → Open Folder**, then pick the lab folder
+   (or `cd` into it, then run `code .`). Check the folder name at the top of the Explorer.
+2. **Committed an empty file**: the HTML wasn't saved before `git add`. A white dot on the VS Code tab means unsaved.
+   Fixed with a new commit ("Add header and footer content to index.html").
+3. **Half-deleted conflict markers**: pieces like `<HEAD` and `feature/header` were left behind, plus two footers.
+   Rule: delete each *whole* marker line (`<<<<<<< HEAD`, `=======`, `>>>>>>> feature/header`).
+4. **Missing closing tags** (`</head>`, `</header>`) after editing. Check that every `<tag>` has a `</tag>` before `git add`.
+5. **Searching for markers:** use `Select-String -Path index.html -CaseSensitive -Pattern '^(<<<<<<<|=======|>>>>>>>)'`.
+   Without `-CaseSensitive` and `^`, it wrongly matches `<head>` and `<header>`.
+6. **`git commit` with no `-m`** opens a text editor. Add `-m "message"` to skip it.
+
+*(Part 4 and the deliverables are added as I complete them.)*
